@@ -266,6 +266,10 @@ export default function QuizPage() {
   const current = deck[index];
   const total = deck.length;
   const progress = ((index + (finished ? 1 : 0)) / total) * 100;
+  const answerCorrect =
+    showExplanation &&
+    selected !== null &&
+    (selected === "yes") === current.isGoodInvestment;
 
   const handleChoice = (choice: "yes" | "no") => {
     if (showExplanation || finished) return;
@@ -461,7 +465,7 @@ export default function QuizPage() {
                   <button
                     type="button"
                     onClick={() => handleChoice("yes")}
-                    className={`inline-flex flex-1 items-center justify-center rounded-full px-4 py-2 text-xs font-medium transition-all ${
+                    className={`inline-flex flex-1 items-center justify-center rounded-full px-4 py-2 text-xs font-medium outline-none transition-all focus-visible:ring-2 focus-visible:ring-gold/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
                       selected === "yes"
                         ? "bg-gold text-black shadow-glow-gold"
                         : "bg-gold-soft text-black hover:bg-gold"
@@ -472,9 +476,9 @@ export default function QuizPage() {
                   <button
                     type="button"
                     onClick={() => handleChoice("no")}
-                    className={`inline-flex flex-1 items-center justify-center rounded-full border px-4 py-2 text-xs font-medium transition-all ${
+                    className={`inline-flex flex-1 items-center justify-center rounded-full border px-4 py-2 text-xs font-medium outline-none transition-all focus-visible:ring-2 focus-visible:ring-gold/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
                       selected === "no"
-                        ? "border-rose-300 bg-rose-500/10 text-rose-100"
+                        ? "border-silver-soft/70 bg-surface/90 text-silver-soft"
                         : "border-silver/40 text-silver-muted hover:border-gold hover:text-gold-soft"
                     } ${showExplanation ? "cursor-default opacity-80" : ""}`}
                   >
@@ -483,7 +487,15 @@ export default function QuizPage() {
                 </div>
               </div>
 
-              <div className="space-y-2 rounded-2xl border border-dashed border-silver/25 bg-background/40 p-4">
+              <div
+                className={`space-y-2 rounded-2xl p-4 transition-[box-shadow,border-color,background-color] duration-300 ${
+                  showExplanation
+                    ? answerCorrect
+                      ? "border border-emerald-400/45 bg-emerald-500/[0.06] shadow-[0_0_28px_rgba(52,211,153,0.22)]"
+                      : "border border-rose-500/45 bg-rose-500/[0.06] shadow-[0_0_28px_rgba(244,63,94,0.2)]"
+                    : "border border-dashed border-silver/25 bg-background/40"
+                }`}
+              >
                 {showExplanation ? (
                   <>
                     <p className="text-xs font-medium uppercase tracking-[0.25em] text-gold-soft">
